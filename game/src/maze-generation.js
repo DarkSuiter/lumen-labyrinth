@@ -135,7 +135,7 @@ function placeDoorKeyAndPickups(maze, config, seed) {
     if (degree(maze, x, y) === 1 && !reserved.has(i)) deadEnds.push({ x, y });
   }
   rng.shuffle(deadEnds);
-  const kinds = ['oil', 'oil', 'oil', 'oil', 'compass', 'chalk', 'oil'];
+  const kinds = ['sun', 'sun', 'sun', 'sun', 'compass', 'chalk', 'sun'];
   maze.pickups = deadEnds.slice(0, Math.min(kinds.length, deadEnds.length))
     .map((spot, i) => ({ ...spot, kind: kinds[i], taken: false }));
   return true;

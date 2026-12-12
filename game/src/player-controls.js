@@ -1,7 +1,7 @@
 import { DIRS } from './maze-generation.js';
 import { mazeGeometry } from './scene-render.js';
 
-export function attachKeeperControls(canvas, state, actions) {
+export function attachGardenerControls(canvas, state, actions) {
   const held = new Set();
   const keyDirs = {
     arrowup: DIRS[0], w: DIRS[0], arrowright: DIRS[1], d: DIRS[1],

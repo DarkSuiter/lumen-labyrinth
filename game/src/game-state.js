@@ -37,8 +37,8 @@ export function startLevel(state, level, seed) {
   state.hasKey = false;
   state.finish = null;
   state.message = state.config.door
-    ? 'Find the brass key, open the locked door, reach the EXIT. Retracing burns triple oil.'
-    : 'Reach the glowing EXIT before your lantern dies. Retracing burns triple oil.';
+    ? 'Find the brass key, open the locked gate, reach the EXIT. Retracing burns triple sunlight.'
+    : 'Reach the glowing EXIT gate before the shade closes. Retracing burns triple sunlight.';
   state.messageUntil = 6;
   state.decor = buildCellDecor(state.maze);
   revealAroundPlayer(state);
@@ -99,10 +99,10 @@ export function finishLevel(state) {
 }
 
 function loadBest() {
-  try { return JSON.parse(localStorage.getItem('lumen-labyrinth-best') || '{}'); }
+  try { return JSON.parse(localStorage.getItem('glasshouse-dawn-best') || '{}'); }
   catch { return {}; }
 }
 
 function saveBest(best) {
-  try { localStorage.setItem('lumen-labyrinth-best', JSON.stringify(best)); } catch { /* private mode */ }
+  try { localStorage.setItem('glasshouse-dawn-best', JSON.stringify(best)); } catch { /* private mode */ }
 }

@@ -1,13 +1,13 @@
 import { createGameState, startLevel } from './game-state.js';
-import { moveKeeper, useCompass, dropChalkMark, spawnParticles } from './keeper-tools.js';
-import { attachKeeperControls } from './player-controls.js';
+import { moveGardener, useCompass, dropChalkMark, spawnParticles } from './gardener-tools.js';
+import { attachGardenerControls } from './player-controls.js';
 import { drawMazeScene } from './scene-render.js';
 import { drawTopHud, drawSidePanel, drawBottomBar, drawTitleScreen, drawFinishScreen, drawPauseOverlay } from './hud-render.js';
 import { createSoundSynth } from './sound-synth.js';
 import { applyShotScene } from './shot-scenes.js';
 import { DIRS } from './maze-generation.js';
 
-export function bootLumenLabyrinth(canvas) {
+export function bootGlasshouseDawn(canvas) {
   const ctx = canvas.getContext('2d');
   const state = createGameState();
   const sound = createSoundSynth(state);
@@ -18,7 +18,7 @@ export function bootLumenLabyrinth(canvas) {
   if (shot) applyShotScene(state, shot, seed);
   else startLevel(state, 3, seed), state.screen = 'title';
 
-  const controls = attachKeeperControls(canvas, state, {
+  const controls = attachGardenerControls(canvas, state, {
     unlockAudio: () => sound.unlock(),
     compass: () => { if (state.screen === 'play') useCompass(state, sound); },
     chalk: () => { if (state.screen === 'play') dropChalkMark(state, sound, burst); },
@@ -52,7 +52,7 @@ export function bootLumenLabyrinth(canvas) {
       const cell = controls.cellAt(mx, my);
       const dx = cell.x - state.player.x, dy = cell.y - state.player.y;
       const dir = DIRS.find((d) => d.dx === dx && d.dy === dy);
-      if (dir) moveKeeper(state, dir, sound, burst);
+      if (dir) moveGardener(state, dir, sound, burst);
     },
   });
 
@@ -82,7 +82,7 @@ function updatePlay(state, dt, controls, sound, burst) {
   } else {
     p.px = p.x; p.py = p.y;
     const dir = controls.heldDirection();
-    if (dir) moveKeeper(state, dir, sound, burst);
+    if (dir) moveGardener(state, dir, sound, burst);
   }
   for (const particle of state.particles) {
     particle.x += particle.vx * dt;
@@ -94,7 +94,7 @@ function updatePlay(state, dt, controls, sound, burst) {
 }
 
 function render(ctx, state, now) {
-  ctx.fillStyle = '#08131a';
+  ctx.fillStyle = '#dcebc4';
   ctx.fillRect(0, 0, 960, 600);
   drawMazeScene(ctx, state, now);
   if (state.screen !== 'title' && state.screen !== 'finish') {
@@ -107,4 +107,4 @@ function render(ctx, state, now) {
   else if (state.screen === 'pause') drawPauseOverlay(ctx);
 }
 
-bootLumenLabyrinth(document.getElementById('game'));
+bootGlasshouseDawn(document.getElementById('game'));

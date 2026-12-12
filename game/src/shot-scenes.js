@@ -1,6 +1,6 @@
 import { startLevel, finishLevel, revealAroundPlayer } from './game-state.js';
 import { cellIndex, distanceField } from './maze-generation.js';
-import { spawnParticles } from './keeper-tools.js';
+import { spawnParticles } from './gardener-tools.js';
 
 export function applyShotScene(state, name, seed) {
   state.frozenTime = 1.35;
@@ -17,7 +17,7 @@ export function applyShotScene(state, name, seed) {
     state.time = 96; state.steps = 121; state.fuel = 41; state.pickupsTaken = 3;
     state.score = 3100; state.scoreAtLevelStart = 3100;
     finishLevel(state);
-    spawnParticles(state, state.maze.exit.x, state.maze.exit.y, '#35e0a1', 26);
+    spawnParticles(state, state.maze.exit.x, state.maze.exit.y, '#ff5a3c', 26);
     return;
   }
   startLevel(state, 3, seed);
@@ -28,26 +28,26 @@ export function applyShotScene(state, name, seed) {
     state.time = 128; state.steps = 164; state.score = 3980;
     state.fuel = 52; state.compassCharges = 2; state.chalkLeft = 6;
     state.compassUntil = state.time + 5;
-    state.message = 'Compass lit, chalk marks your route, brass key carried.';
+    state.message = 'COMPASS LIT - PETALS MARK YOUR ROUTE - BRASS KEY CARRIED';
     state.messageUntil = state.time + 5;
-    spawnParticles(state, state.player.x, state.player.y, '#ffd166', 12);
+    spawnParticles(state, state.player.x, state.player.y, '#ff7ab6', 12);
     return;
   }
   // cover: mid-run, map about three-fifths filled
   walkSolution(state, 0.58);
   state.time = 107; state.steps = 128; state.score = 4250;
   state.fuel = 58; state.compassCharges = 3; state.chalkLeft = 7;
-  state.message = 'Retracing burns triple oil. A fresh loop may be cheaper.';
+  state.message = 'RETRACING BURNS TRIPLE SUNLIGHT - A FRESH LOOP MAY BE CHEAPER';
   state.messageUntil = state.time + 5;
-  spawnParticles(state, state.maze.exit.x, state.maze.exit.y, '#35e0a1', 18);
-  spawnParticles(state, state.player.x, state.player.y, '#ffb340', 10);
+  spawnParticles(state, state.maze.exit.x, state.maze.exit.y, '#ff5a3c', 18);
+  spawnParticles(state, state.player.x, state.player.y, '#ffd94d', 10);
 }
 
 function walkSolution(state, fraction) {
   const { maze } = state;
   const solution = maze.solution;
   const stop = Math.min(solution.length - 1, Math.floor(solution.length * fraction));
-  // Explored region: everything reachable within the distance the keeper has
+  // Explored region: everything reachable within the distance the gardener has
   // effectively covered, which fills the map the way real exploration does.
   const dist = distanceField(maze, maze.start);
   const covered = dist[cellIndex(maze, solution[stop].x, solution[stop].y)];

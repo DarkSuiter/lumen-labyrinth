@@ -1,8 +1,8 @@
-// Lumen Labyrinth, a best-maze-game-20261212-1200 entry (Node 22, standard library only):
-// a lantern-keeper maze game in game/ (plain static files, canvas + ES modules, no library
-// and no network request). Procedural seeded mazes across six levels, a parchment minimap
-// that fills as you explore, lantern oil that wrong turns burn, compass charges, chalk
-// marks, and a brass key + locked door from level 3. This program hands the entry in: it
+// Glasshouse Dawn, a best-maze-game-20261212-1200 entry (Node 22, standard library only):
+// a hedge-garden maze game in game/ (plain static files, canvas + ES modules, no library
+// and no network request). Procedural seeded mazes across six levels, a garden minimap
+// that fills as you explore, sunlight that wrong turns burn, compass charges, petal
+// marks, and a brass key + locked gate from level 3. This program hands the entry in: it
 // copies game/ and screenshots/ beside this file to /output and writes /output/dossier.json
 // with the vendored make.fun library.
 //
